@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="55%" stop-color="#0B1314"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 160) rotate(12) scale(460 220)">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1060 90) rotate(-15) scale(340 180)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#27272A" stroke-opacity="0.35" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="320" rx="18" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#grid)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#glow)"/>
+  <rect width="1280" height="320" rx="18" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="1278" height="318" rx="17" stroke="#27272A" stroke-width="1.5"/>
+
+  <!-- Terminal + Flag Emblem -->
+  <g transform="translate(64, 74)">
+    <rect x="0" y="0" width="72" height="72" rx="16" fill="#060D0B" stroke="#10B981" stroke-opacity="0.7" stroke-width="1.5"/>
+    <path d="M18 24 L30 36 L18 48" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="35" y1="48" x2="54" y2="48" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="54" cy="20" r="5" fill="#FACC15"/>
+  </g>
+
+  <text x="152" y="106" fill="#FAFAFA" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-1">CTF Search</text>
+  <text x="154" y="138" fill="#A1A1AA" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="500">Zero-Dependency Capture The Flag Cheat Sheet &amp; Notes Manager</text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(64, 184)">
+    <rect x="0" y="0" width="170" height="36" rx="8" fill="#111113" stroke="#27272A"/>
+    <circle cx="18" cy="18" r="4" fill="#10B981"/>
+    <text x="32" y="23" fill="#E4E4E7" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600">Desktop GUI</text>
+
+    <rect x="182" y="0" width="184" height="36" rx="8" fill="#111113" stroke="#27272A"/>
+    <circle cx="200" cy="18" r="4" fill="#38BDF8"/>
+    <text x="214" y="23" fill="#E4E4E7" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600">Web Live Sync</text>
+
+    <rect x="378" y="0" width="186" height="36" rx="8" fill="#111113" stroke="#27272A"/>
+    <circle cx="396" cy="18" r="4" fill="#FACC15"/>
+    <text x="410" y="23" fill="#E4E4E7" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600">Regex CLI Grep</text>
+
+    <rect x="576" y="0" width="178" height="36" rx="8" fill="#111113" stroke="#27272A"/>
+    <circle cx="594" cy="18" r="4" fill="#A855F7"/>
+    <text x="608" y="23" fill="#E4E4E7" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600">25 Cheat Sheets</text>
+  </g>
+
+  <text x="64" y="256" fill="#71717A" font-family="JetBrains Mono, Consolas, monospace" font-size="12">PYTHON 3.10+ STDLIB  •  TKINTER DARK/LIGHT  •  LOCAL REST API  •  XSS-SAFE WEB UI  •  UNIT TESTED</text>
+  <text x="64" y="280" fill="#A1A1AA" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="500">Created by Pasindu Dissanayaka (@dmcpofficial)</text>
+
+  <!-- Right Mini Terminal Search Preview -->
+  <g transform="translate(925, 60)">
+    <rect x="0" y="0" width="290" height="200" rx="14" fill="#111113" stroke="#27272A" stroke-width="1.5"/>
+    <rect x="14" y="14" width="262" height="28" rx="6" fill="#09090B" stroke="#10B981" stroke-opacity="0.7"/>
+    <text x="24" y="32" fill="#E4E4E7" font-family="JetBrains Mono, Consolas, monospace" font-size="11">$ search: <tspan fill="#FACC15" font-weight="700">tshark</tspan> --regex</text>
+
+    <rect x="14" y="52" width="262" height="40" rx="6" fill="#18181B" stroke="#27272A"/>
+    <text x="24" y="68" fill="#38BDF8" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700">Forensics_and_PCAP.txt</text>
+    <text x="24" y="83" fill="#A1A1AA" font-family="JetBrains Mono, Consolas, monospace" font-size="9">tshark -r cap.pcap --export-objects</text>
+
+    <rect x="14" y="100" width="262" height="40" rx="6" fill="#18181B" stroke="#27272A"/>
+    <text x="24" y="116" fill="#38BDF8" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700">Encoding_and_Crypto_Basics.txt</text>
+    <text x="24" y="131" fill="#A1A1AA" font-family="JetBrains Mono, Consolas, monospace" font-size="9">openssl rsa -pubin -in pub.pem -text</text>
+
+    <rect x="14" y="152" width="124" height="32" rx="7" fill="#10B981"/>
+    <text x="76" y="172" text-anchor="middle" fill="#042F2E" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">Copy Command</text>
+
+    <rect x="148" y="152" width="128" height="32" rx="7" fill="#18181B" stroke="#27272A"/>
+    <text x="212" y="172" text-anchor="middle" fill="#E4E4E7" font-family="JetBrains Mono, Consolas, monospace" font-size="10">25 Notes Synced</text>
+  </g>
+</svg>

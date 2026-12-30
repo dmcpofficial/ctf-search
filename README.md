@@ -1,107 +1,54 @@
 <div align="center">
 
-# CTF Search
+<img src="docs/images/banner.svg" alt="CTF Search Banner" width="100%" />
 
-### Fast, Zero-Dependency Cheat Sheet & Notes Manager for Capture The Flag
+<br/><br/>
 
-[![Python CI](https://img.shields.io/github/actions/workflow/status/dmcpofficial/ctf-search/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=Python%20CI)](https://github.com/dmcpofficial/ctf-search/actions/workflows/ci.yml)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Dependencies](https://img.shields.io/badge/Dependencies-Zero-10B981?style=for-the-badge)](core.py)
-[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
+[![CI](https://github.com/dmcpofficial/ctf-search/actions/workflows/ci.yml/badge.svg)](https://github.com/dmcpofficial/ctf-search/actions/workflows/ci.yml)
+![Release](https://img.shields.io/badge/Release-v1.1.0-10B981?style=flat-square)
+[![Author](https://img.shields.io/badge/Created_by-Pasindu_Dissanayaka_(@dmcpofficial)-18181B?style=flat-square&logo=github&logoColor=white)](https://github.com/dmcpofficial)
+![License](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Dependencies](https://img.shields.io/badge/Dependencies-Zero_External-059669?style=flat-square)
+![Notes](https://img.shields.io/badge/Cheat_Sheets-25_Included-38BDF8?style=flat-square)
 
-<p align="center">
-  <strong>One shared <code>notes/</code> knowledge base — accessible via Desktop GUI, Local Web UI, or Terminal CLI.</strong>
+<p>
+  <strong>Fast, zero-dependency Capture The Flag cheat sheet &amp; notes manager</strong> sharing one plain-text <code>notes/</code> knowledge base across a <strong>Dark/Light Desktop GUI</strong>, a <strong>Local Web App with live disk sync</strong>, and an instant <strong>Terminal CLI search</strong>.
 </p>
 
-[Features](#-features) •
-[Quick Start](#-quick-start) •
-[Usage Modes](#-usage-modes) •
-[Architecture](#-architecture) •
-[REST API](#-local-rest-api) •
-[Included Cheat Sheets](#-included-ctf-cheat-sheets)
+<p>
+  <a href="#system-architecture">Architecture</a> &bull;
+  <a href="#key-features">Features</a> &bull;
+  <a href="#quick-start-installation">Quick Start</a> &bull;
+  <a href="#usage-modes">Usage Modes</a> &bull;
+  <a href="#local-rest-api">REST API</a> &bull;
+  <a href="CHANGELOG.md">Changelog</a> &bull;
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
 
 </div>
 
 ---
 
-## ✨ Features
+## Table of Contents
 
-| Capability | Details |
-| :--- | :--- |
-| 🖥️ **Desktop GUI (Tkinter)** | Sleek Dark Cyber & Light themes, live substring + regex search with highlighting, multi-line modal note editor, one-click clipboard copy, and keyboard shortcuts. |
-| 🌐 **Web UI + Live Disk Sync** | Built-in `http.server` API syncing directly with your local `notes/` folder — plus an automatic **offline `localStorage` fallback** with JSON Import/Export if opened standalone. |
-| ⌨️ **Terminal CLI Search** | Instant `grep`-style search across all cheat sheets right inside your terminal with ranked results, line numbers, and ANSI match highlighting. |
-| 🔎 **Smart Ranked Search** | Supports case-insensitive text & **Regular Expressions**, ranking title hits first, then match frequency, with exact hit counts per note. |
-| 🛡️ **Safe by Design** | Strict path-traversal protection on note titles, XSS-safe HTML escaping in the web UI (so `<target-ip>` and `<script>` CTF payloads render literally), and localhost-only default binding. |
-| 📦 **Zero External Dependencies** | Runs out of the box with the Python 3 standard library — no `pip install`, no database, no build step. |
-
----
-
-## 🚀 Quick Start
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/dmcpofficial/ctf-search.git
-cd ctf-search
-
-# 2. Launch the Desktop GUI (default)
-python main.py
-```
-
-> **Tip:** Prefer the browser or staying in the terminal? Run `python main.py --web` or `python main.py --search nmap` — all three modes share the exact same `notes/` folder.
+1. [System Architecture](#system-architecture)
+2. [Key Features](#key-features)
+3. [Quick Start Installation](#quick-start-installation)
+4. [Usage Modes](#usage-modes)
+5. [Local REST API](#local-rest-api)
+6. [Included CTF Cheat Sheets](#included-ctf-cheat-sheets)
+7. [Project Structure](#project-structure)
+8. [About Me & Credits](#about-me--credits)
 
 ---
 
-## 🎯 Usage Modes
-
-### 1. Desktop GUI
-
-```bash
-python main.py
-```
-
-| Shortcut | Action |
-| :--- | :--- |
-| `Ctrl + F` | Focus search bar |
-| `Ctrl + N` | Create a new note |
-| `Ctrl + E` | Edit the selected note |
-| `Ctrl + S` | Save inside the note editor modal |
-| `F5` | Reload notes from disk |
-
-### 2. Local Web App (Live `notes/` Sync)
-
-```bash
-python main.py --web
-# Custom port or headless launch:
-python main.py --web --port 9000 --no-browser
-```
-
-Press `/` anywhere in the web UI to jump straight to search, or open `index.html` directly in a browser for standalone offline mode with JSON backup Import/Export.
-
-### 3. Terminal CLI (Fast Shell Lookup)
-
-```bash
-# List all available notes
-python main.py --list
-
-# Search across all notes (case-insensitive)
-python main.py --search hydra
-
-# Regex search across all notes
-python main.py --search "10\.\d+\.\d+\.\d+" --regex
-
-# Print a specific cheat sheet to stdout
-python main.py --show Linux_Previleage_Escalation
-```
-
----
-
-## 🏗️ Architecture
+## System Architecture
 
 ```mermaid
 flowchart LR
     Notes[("notes/*.txt & *.md<br/>+ ctf_recent_notes.json")]
-    Core["core.py<br/>NotesStore & Search Engine"]
+    Core["core.py<br/>NotesStore &amp; Regex Search Engine"]
     GUI["main.py (Desktop GUI)<br/>Tkinter Dark/Light App"]
     CLI["main.py (CLI Mode)<br/>--search / --list / --show"]
     API["web_server.py<br/>Local HTTP JSON API"]
@@ -114,37 +61,74 @@ flowchart LR
     API <--> Web
 ```
 
-```text
-ctf-search/
-├── main.py                    # Unified entrypoint (Desktop GUI + CLI + --web launcher)
-├── core.py                    # Filesystem NotesStore, path sanitization & regex search engine
-├── web_server.py              # Zero-dependency ThreadingHTTPServer & JSON REST API
-├── index.html                 # Modern Dark/Light Web UI (live API + standalone fallback)
-├── ui.py                      # Backwards-compatible GUI launcher shim
-├── notes/                     # Plain-text CTF cheat sheets (.txt / .md)
-├── tests/
-│   └── test_core.py           # Unit, REST API, and CLI integration tests
-└── .github/workflows/ci.yml   # Automated test suite on Python 3.10–3.12
+---
+
+## Key Features
+
+| Mode / Capability | Highlights |
+| :--- | :--- |
+| **Desktop GUI (`python main.py`)** | Dark Cyber & Light themes, live substring + Regex search with match highlights, multi-line modal Add/Edit dialog (`Ctrl+S`), one-click Copy, and keyboard shortcuts. |
+| **Local Web App (`python main.py --web`)** | Zero-dependency `ThreadingHTTPServer` syncing directly with `notes/`, plus automatic **offline `localStorage` fallback** with JSON Import/Export if opened standalone. |
+| **Terminal CLI (`python main.py --search`)** | Instant `grep`-style lookup across all 25 notes with ranked title-first results, hit counts, line numbers, and ANSI match highlighting. |
+| **Security & Reliability** | Strict path-traversal sanitization (`sanitize_title`), XSS-safe HTML escaping in `index.html` (renders `<target-ip>` & `<script>` literally), localhost-only default binding, and automated `unittest` CI. |
+
+---
+
+## Quick Start Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/dmcpofficial/ctf-search.git
+cd ctf-search
+
+# 2. Launch Desktop GUI (no pip install needed!)
+python main.py
+
+# Or launch the Local Web UI
+python main.py --web
+
+# Or run tests
+python -m unittest discover -s tests -v
 ```
 
 ---
 
-## 🔌 Local REST API
+## Usage Modes
 
-When running `python main.py --web`, the local server exposes a clean JSON API bound to `127.0.0.1`:
+### Desktop Shortcuts
+| Shortcut | Action |
+| :--- | :--- |
+| `Ctrl + F` | Focus search bar |
+| `Ctrl + N` | Create a new note |
+| `Ctrl + E` | Edit selected note |
+| `Ctrl + S` | Save inside editor modal |
+| `F5` | Reload notes from disk |
+
+### CLI Commands
+```bash
+python main.py --list                                 # List all 25 notes
+python main.py --search tshark                        # Case-insensitive search
+python main.py --search "10\.\d+\.\d+\.\d+" --regex   # Regex search
+python main.py --show Forensics_and_PCAP              # Print full note to stdout
+python main.py --web --port 9000 --no-browser         # Custom web server port
+```
+
+---
+
+## Local REST API
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET` | `/api/notes` | List all notes, total count, and recent history |
 | `POST` | `/api/notes` | Create a new note (`{"title", "content"}`) |
-| `GET` | `/api/notes/<title>` | Read a single note and record it in recent history |
+| `GET` | `/api/notes/<title>` | Read a note and update recent history |
 | `PUT` | `/api/notes/<title>` | Update content or rename an existing note |
-| `DELETE` | `/api/notes/<title>` | Delete a note and prune it from recent history |
-| `GET` | `/api/search?q=<query>&regex=0\|1` | Ranked search with hit counts and matching line numbers |
+| `DELETE` | `/api/notes/<title>` | Delete a note and prune recent history |
+| `GET` | `/api/search?q=<query>&regex=0\|1` | Ranked search with hit counts & matching line numbers |
 
 ---
 
-## 📚 Included CTF Cheat Sheets
+## Included CTF Cheat Sheets
 
 <details>
 <summary><strong>View all 25 bundled cheat sheets in <code>notes/</code></strong></summary>
@@ -160,16 +144,38 @@ When running `python main.py --web`, the local server exposes a clean JSON API b
 
 ---
 
-## 🧪 Running Tests
+## Project Structure
 
-```bash
-python -m unittest discover -s tests -v
+```text
+ctf-search/
+├── main.py                    # Unified Desktop GUI, CLI & --web launcher
+├── core.py                    # Filesystem NotesStore, path sanitization & regex search
+├── web_server.py              # Zero-dependency ThreadingHTTPServer & JSON API
+├── index.html                 # Dark/Light XSS-safe Web UI (API + offline fallback)
+├── ui.py                      # Backwards-compatible GUI launcher shim
+├── notes/                     # 25 plain-text CTF reference notes
+├── tests/test_core.py         # Unit, REST API & CLI test suite
+└── .github/workflows/ci.yml   # Automated Python 3.10–3.12 CI
 ```
 
 ---
 
-## 📄 License
+## About Me & Credits
 
-Distributed under the **MIT License**. See [LICENSE](LICENSE) for details.
+> **Pasindu Dissanayaka** ([`@dmcpofficial`](https://github.com/dmcpofficial)) — Creator & Developer of **CTF Search**.
 
-> *Disclaimer: The bundled security cheat sheets are intended strictly for Capture The Flag (CTF) competitions, authorized penetration testing, and educational lab environments.*
+| Role | Creator | Profile |
+| :--- | :--- | :--- |
+| **Creator & Developer** | **Pasindu Dissanayaka** | [![GitHub](https://img.shields.io/badge/GitHub-@dmcpofficial-18181B?style=flat-square&logo=github&logoColor=white)](https://github.com/dmcpofficial) |
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE) &copy; 2026 **Pasindu Dissanayaka (`@dmcpofficial`)**. See [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+> *Disclaimer: Bundled security reference notes are intended strictly for Capture The Flag (CTF) competitions, authorized testing, and educational labs.*
+
+<div align="center">
+Designed &amp; built with care by <a href="https://github.com/dmcpofficial"><strong>Pasindu Dissanayaka (@dmcpofficial)</strong></a> &bull; Fast, local-first CTF knowledge base.
+</div>
