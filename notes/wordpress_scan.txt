@@ -1,0 +1,9 @@
+wpscan --url {To scan wps vuln}
+wpscan --url 10.10.156.96 -U hugo -P /usr/share/wordlists/rockyou.txt --password-attack wp-login  {for bruteforce} 
+
+
+use 
+	enum4linux -U -S ip:port
+
+if found smbclient nmap or enum4linux result
+	smbclient //ip:port/userName

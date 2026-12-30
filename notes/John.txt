@@ -1,0 +1,5 @@
+John
+
+file=encrypted document
+
+john file --wordlist=path.txt

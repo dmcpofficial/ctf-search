@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CTF Search — Cheat Sheet &amp; Notes Manager</title>
+    <style>
+        :root {
+            --bg: #0b1120;
+            --panel: #111827;
+            --surface: #0f172a;
+            --surface-hover: #1e293b;
+            --border: #1f2937;
+            --border-strong: #334155;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --accent-soft: rgba(16, 185, 129, 0.16);
+            --cyan: #38bdf8;
+            --danger: #ef4444;
+            --danger-soft: rgba(239, 68, 68, 0.14);
+            --highlight-bg: #facc15;
+            --highlight-fg: #0f172a;
+            --radius: 10px;
+            --radius-sm: 6px;
+        }
+
+        html.light {
+            --bg: #f1f5f9;
+            --panel: #ffffff;
+            --surface: #f8fafc;
+            --surface-hover: #eef2f7;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text: #0f172a;
+            --muted: #64748b;
+            --accent: #059669;
+            --accent-hover: #047857;
+            --accent-soft: #d1fae5;
+            --cyan: #0284c7;
+            --danger: #dc2626;
+            --danger-soft: #fee2e2;
+            --highlight-bg: #fef08a;
+            --highlight-fg: #0f172a;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .topbar {
+            height: 58px;
+            background: var(--panel);
+            border-bottom: 1px solid var(--border);
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .brand-badge {
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.78rem;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mode-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            color: var(--muted);
+        }
+
+        .mode-pill.live {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        /* Main Layout */
+        .workspace {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 14px;
+            padding: 14px;
+            min-height: 0;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar-section {
+            display: flex;
+            flex-direction: column;
+            padding: 14px;
+            min-height: 0;
+        }
+
+        .sidebar-section + .sidebar-section {
+            border-top: 1px solid var(--border);
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .note-list {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow-y: auto;
+        }
+
+        #recentNotesList {
+            max-height: 155px;
+        }
+
+        #allNotesList {
+            flex: 1;
+            min-height: 0;
+        }
+
+        .note-item {
+            padding: 8px 11px;
+            font-size: 0.86rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            color: var(--text);
+            transition: background-color 0.12s ease;
+        }
+
+        .note-item:last-child {
+            border-bottom: none;
+        }
+
+        .note-item:hover {
+            background: var(--surface-hover);
+        }
+
+        .note-item.selected {
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .note-item-empty {
+            padding: 12px;
+            font-size: 0.82rem;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .hit-badge {
+            font-size: 0.72rem;
+            padding: 1px 6px;
+            border-radius: 999px;
+            background: var(--border-strong);
+            color: var(--text);
+            flex-shrink: 0;
+        }
+
+        /* Right Content Panel */
+        .content-panel {
+            padding: 16px;
+            gap: 12px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 9px 13px;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            font-size: 0.92rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .regex-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--muted);
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--text);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn:hover {
+            background: var(--surface-hover);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .btn-danger {
+            background: var(--danger-soft);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .viewer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .viewer-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--cyan);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        .viewer-meta {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .note-viewer {
+            flex: 1;
+            min-height: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            overflow-y: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .search-section-header {
+            color: var(--cyan);
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        mark.highlight {
+            background: var(--highlight-bg);
+            color: var(--highlight-fg);
+            padding: 0 2px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 720px;
+            background: var(--panel);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+        }
+
+        .modal h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .modal input,
+        .modal textarea {
+            width: 100%;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            font-size: 0.9rem;
+        }
+
+        .modal textarea {
+            min-height: 290px;
+            resize: vertical;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            line-height: 1.55;
+        }
+
+        .modal input:focus,
+        .modal textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--accent);
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 1200;
+        }
+
+        .toast.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 840px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow: auto;
+            }
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+            #allNotesList {
+                max-height: 220px;
+            }
+            .note-viewer {
+                min-height: 360px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-badge">CTF://SEARCH</span>
+            <span>Notes &amp; Cheat Sheet Manager</span>
+        </div>
+        <div class="topbar-right">
+            <span id="storageModePill" class="mode-pill">Detecting mode...</span>
+            <button type="button" id="themeToggleBtn" class="btn">Light Mode</button>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <aside class="panel">
+            <div class="sidebar-section">
+                <div class="section-title">
+                    <span>Recent Notes</span>
+                </div>
+                <div id="recentNotesList" class="note-list"></div>
+            </div>
+            <div class="sidebar-section">
+                <div class="section-title">
+                    <span>All Notes</span>
+                    <span id="notesCountBadge">0</span>
+                </div>
+                <div id="allNotesList" class="note-list"></div>
+            </div>
+        </aside>
+
+        <main class="panel content-panel">
+            <div class="search-bar">
+                <input
+                    id="searchInput"
+                    type="search"
+                    class="search-input"
+                    placeholder="Search commands, flags, tools... (Press / to focus)"
+                    aria-label="Search notes"
+                />
+                <label class="regex-toggle" title="Toggle Regular Expression search">
+                    <input id="regexToggle" type="checkbox" />
+                    <span>Regex</span>
+                </label>
+                <button type="button" id="clearSearchBtn" class="btn">Clear</button>
+            </div>
+
+            <div class="toolbar">
+                <div class="toolbar-group">
+                    <button type="button" id="addNoteBtn" class="btn btn-primary">+ Add Note</button>
+                    <button type="button" id="editNoteBtn" class="btn">Edit</button>
+                    <button type="button" id="copyNoteBtn" class="btn">Copy</button>
+                    <button type="button" id="deleteNoteBtn" class="btn btn-danger">Delete</button>
+                    <button type="button" id="refreshBtn" class="btn">Refresh</button>
+                </div>
+                <div class="toolbar-group">
+                    <button type="button" id="exportBtn" class="btn">Export JSON</button>
+                    <button type="button" id="importBtn" class="btn">Import JSON</button>
+                    <input type="file" id="importFileInput" accept="application/json" hidden />
+                </div>
+            </div>
+
+            <div class="viewer-header">
+                <div id="viewerTitle" class="viewer-title">Select a note or start searching</div>
+                <div id="viewerMeta" class="viewer-meta"></div>
+            </div>
+
+            <div id="noteViewer" class="note-viewer" tabindex="0" aria-label="Note content viewer"></div>
+        </main>
+    </div>
+
+    <!-- Add / Edit Modal -->
+    <div id="noteModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+            <h2 id="modalTitle">Add Note</h2>
+            <div>
+                <label class="field-label" for="modalNoteTitle">Title</label>
+                <input id="modalNoteTitle" type="text" placeholder="e.g., Linux_Privilege_Escalation" />
+            </div>
+            <div>
+                <label class="field-label" for="modalNoteContent">Content</label>
+                <textarea id="modalNoteContent" placeholder="Paste commands, notes, or payloads here..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="modalCancelBtn" class="btn">Cancel</button>
+                <button type="button" id="modalSaveBtn" class="btn btn-primary">Save Note</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            const STORAGE_NOTES_KEY = 'ctf_search_notes_v2';
+            const STORAGE_RECENT_KEY = 'ctf_search_recent_v2';
+            const STORAGE_THEME_KEY = 'ctf_search_theme';
+            const MAX_RECENT = 8;
+
+            const STARTER_NOTES = {
+                nmap: 'sudo nmap -sS -sV <target-ip>\n-sS : TCP SYN stealth scan\n-sV : Service/version detection',
+                Linux_Privilege_Escalation: 'sudo -l\nfind / -perm -u=s -type f 2>/dev/null\npython3 -c "import pty; pty.spawn(\'/bin/bash\')"',
+                SSH: 'chmod 600 id_rsa\nssh user@<target-ip> -i id_rsa\nscp user@<target-ip>:/path/file .',
+            };
+
+            let apiMode = false;
+            let notes = {};
+            let recentNotes = [];
+            let selectedTitle = null;
+            let editingOriginalTitle = null;
+            let lastPlainText = '';
+
+            const el = {
+                modePill: document.getElementById('storageModePill'),
+                themeBtn: document.getElementById('themeToggleBtn'),
+                recentList: document.getElementById('recentNotesList'),
+                allList: document.getElementById('allNotesList'),
+                countBadge: document.getElementById('notesCountBadge'),
+                searchInput: document.getElementById('searchInput'),
+                regexToggle: document.getElementById('regexToggle'),
+                clearSearchBtn: document.getElementById('clearSearchBtn'),
+                addBtn: document.getElementById('addNoteBtn'),
+                editBtn: document.getElementById('editNoteBtn'),
+                copyBtn: document.getElementById('copyNoteBtn'),
+                deleteBtn: document.getElementById('deleteNoteBtn'),
+                refreshBtn: document.getElementById('refreshBtn'),
+                exportBtn: document.getElementById('exportBtn'),
+                importBtn: document.getElementById('importBtn'),
+                importFile: document.getElementById('importFileInput'),
+                viewerTitle: document.getElementById('viewerTitle'),
+                viewerMeta: document.getElementById('viewerMeta'),
+                viewer: document.getElementById('noteViewer'),
+                modalBackdrop: document.getElementById('noteModalBackdrop'),
+                modalTitle: document.getElementById('modalTitle'),
+                modalNoteTitle: document.getElementById('modalNoteTitle'),
+                modalNoteContent: document.getElementById('modalNoteContent'),
+                modalCancelBtn: document.getElementById('modalCancelBtn'),
+                modalSaveBtn: document.getElementById('modalSaveBtn'),
+                toast: document.getElementById('toast'),
+            };
+
+            let toastTimer = null;
+            function showToast(message) {
+                el.toast.textContent = message;
+                el.toast.classList.add('visible');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => el.toast.classList.remove('visible'), 2400);
+            }
+
+            // Strict HTML escaping to prevent XSS and keep <target-ip> payloads visible
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function escapeRegex(str) {
+                return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            }
+
+            function buildHighlightedHtml(rawText, regex) {
+                const lines = String(rawText).split('\n');
+                return lines.map((line) => {
+                    const isHeader = line.startsWith('=== ') && line.endsWith(' ===');
+                    let rendered;
+                    if (!regex) {
+                        rendered = escapeHtml(line);
+                    } else {
+                        let out = '';
+                        let lastIdx = 0;
+                        regex.lastIndex = 0;
+                        let match;
+                        while ((match = regex.exec(line)) !== null) {
+                            if (match[0].length === 0) {
+                                regex.lastIndex += 1;
+                                continue;
+                            }
+                            out += escapeHtml(line.slice(lastIdx, match.index));
+                            out += `<mark class="highlight">${escapeHtml(match[0])}</mark>`;
+                            lastIdx = match.index + match[0].length;
+                        }
+                        out += escapeHtml(line.slice(lastIdx));
+                        rendered = out;
+                    }
+                    return isHeader ? `<span class="search-section-header">${rendered}</span>` : rendered;
+                }).join('\n');
+            }
+
+            function applyTheme(theme) {
+                const isLight = theme === 'light';
+                document.documentElement.classList.toggle('light', isLight);
+                document.documentElement.classList.toggle('dark', !isLight);
+                el.themeBtn.textContent = isLight ? 'Dark Mode' : 'Light Mode';
+                try { localStorage.setItem(STORAGE_THEME_KEY, theme); } catch (_) {}
+            }
+
+            function loadLocalStorage() {
+                try {
+                    const rawNotes = localStorage.getItem(STORAGE_NOTES_KEY);
+                    notes = rawNotes ? JSON.parse(rawNotes) : { ...STARTER_NOTES };
+                    const rawRecent = localStorage.getItem(STORAGE_RECENT_KEY);
+                    recentNotes = rawRecent ? JSON.parse(rawRecent) : [];
+                    recentNotes = recentNotes.filter((t) => Object.prototype.hasOwnProperty.call(notes, t));
+                } catch (_) {
+                    notes = { ...STARTER_NOTES };
+                    recentNotes = [];
+                }
+            }
+
+            function saveLocalStorage() {
+                try {
+                    localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(notes));
+                    localStorage.setItem(STORAGE_RECENT_KEY, JSON.stringify(recentNotes));
+                } catch (err) {
+                    showToast('Browser storage quota exceeded.');
+                }
+            }
+
+            async function loadNotesFromSource() {
+                if (window.location.protocol.startsWith('http')) {
+                    try {
+                        const res = await fetch('/api/notes', { headers: { Accept: 'application/json' } });
+                        if (res.ok) {
+                            const data = await res.json();
+                            apiMode = true;
+                            notes = data.notes || {};
+                            recentNotes = data.recent || [];
+                            el.modePill.textContent = 'Live Disk Sync (notes/)';
+                            el.modePill.classList.add('live');
+                            return;
+                        }
+                    } catch (_) {}
+                }
+                apiMode = false;
+                loadLocalStorage();
+                el.modePill.textContent = 'Standalone Browser Storage';
+                el.modePill.classList.remove('live');
+            }
+
+            function renderNoteList(container, titles, hitMap = null, emptyLabel = 'No notes.') {
+                container.innerHTML = '';
+                if (!titles.length) {
+                    const empty = document.createElement('div');
+                    empty.className = 'note-item-empty';
+                    empty.textContent = emptyLabel;
+                    container.appendChild(empty);
+                    return;
+                }
+                titles.forEach((title) => {
+                    const item = document.createElement('div');
+                    item.className = 'note-item' + (title === selectedTitle ? ' selected' : '');
+                    const label = document.createElement('span');
+                    label.textContent = title;
+                    item.appendChild(label);
+                    if (hitMap && hitMap.has(title)) {
+                        const badge = document.createElement('span');
+                        badge.className = 'hit-badge';
+                        badge.textContent = String(hitMap.get(title));
+                        item.appendChild(badge);
+                    }
+                    item.addEventListener('click', () => selectNote(title));
+                    container.appendChild(item);
+                });
+            }
+
+            function refreshLists(filteredTitles = null, hitMap = null) {
+                const allSorted = Object.keys(notes).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+                const shown = filteredTitles || allSorted;
+                el.countBadge.textContent = filteredTitles ? `${shown.length}/${allSorted.length}` : String(allSorted.length);
+                renderNoteList(el.allList, shown, hitMap, filteredTitles ? 'No matching notes.' : 'No notes yet.');
+                renderNoteList(el.recentList, recentNotes, null, 'No recent notes.');
+            }
+
+            async function selectNote(title) {
+                if (!Object.prototype.hasOwnProperty.call(notes, title)) return;
+                selectedTitle = title;
+
+                if (apiMode) {
+                    try {
+                        const res = await fetch(`/api/notes/${encodeURIComponent(title)}`);
+                        if (res.ok) {
+                            const data = await res.json();
+                            notes[title] = data.content;
+                            recentNotes = data.recent || recentNotes;
+                        }
+                    } catch (_) {}
+                } else {
+                    recentNotes = [title, ...recentNotes.filter((t) => t !== title)].slice(0, MAX_RECENT);
+                    saveLocalStorage();
+                }
+
+                const content = notes[title] || '';
+                lastPlainText = content;
+                el.viewerTitle.textContent = title;
+                const lineCount = content ? content.split('\n').length : 0;
+                el.viewerMeta.textContent = `${lineCount} line${lineCount === 1 ? '' : 's'}`;
+                el.viewer.innerHTML = buildHighlightedHtml(content, null);
+                refreshLists();
+            }
+
+            function performSearch() {
+                const query = el.searchInput.value.trim();
+                if (!query) {
+                    refreshLists();
+                    if (selectedTitle && Object.prototype.hasOwnProperty.call(notes, selectedTitle)) {
+                        const content = notes[selectedTitle];
+                        lastPlainText = content;
+                        el.viewerTitle.textContent = selectedTitle;
+                        el.viewer.innerHTML = buildHighlightedHtml(content, null);
+                    } else {
+                        lastPlainText = '';
+                        el.viewerTitle.textContent = 'Select a note or start searching';
+                        el.viewerMeta.textContent = '';
+                        el.viewer.textContent = '';
+                    }
+                    return;
+                }
+
+                let regex;
+                try {
+                    const source = el.regexToggle.checked ? query : escapeRegex(query);
+                    regex = new RegExp(source, 'gi');
+                } catch (err) {
+                    el.viewerMeta.textContent = `Invalid regex: ${err.message}`;
+                    return;
+                }
+
+                const matches = [];
+                const hitMap = new Map();
+                const allTitles = Object.keys(notes).sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+
+                allTitles.forEach((title) => {
+                    const content = notes[title] || '';
+                    const titleHits = (title.match(regex) || []).length;
+                    const contentHits = (content.match(regex) || []).length;
+                    const total = titleHits + contentHits;
+                    if (total > 0) {
+                        matches.push({ title, content, total, titleMatch: titleHits > 0 });
+                        hitMap.set(title, total);
+                    }
+                });
+
+                matches.sort((a, b) => (a.titleMatch === b.titleMatch ? b.total - a.total : a.titleMatch ? -1 : 1));
+                selectedTitle = null;
+                refreshLists(matches.map((m) => m.title), hitMap);
+
+                if (!matches.length) {
+                    lastPlainText = '';
+                    el.viewerTitle.textContent = `Search: "${query}"`;
+                    el.viewerMeta.textContent = '0 matches';
+                    el.viewer.textContent = `No notes matched "${query}".`;
+                    return;
+                }
+
+                const totalHits = matches.reduce((sum, m) => sum + m.total, 0);
+                const combined = matches
+                    .map((m) => `=== ${m.title} (${m.total} hit${m.total === 1 ? '' : 's'}) ===\n${m.content.trimEnd()}\n`)
+                    .join('\n');
+
+                lastPlainText = combined;
+                el.viewerTitle.textContent = `Search: "${query}"`;
+                el.viewerMeta.textContent = `${totalHits} hit${totalHits === 1 ? '' : 's'} across ${matches.length} note${matches.length === 1 ? '' : 's'}`;
+                el.viewer.innerHTML = buildHighlightedHtml(combined, regex);
+            }
+
+            function openModal(editTitle = null) {
+                editingOriginalTitle = editTitle;
+                el.modalTitle.textContent = editTitle ? `Edit Note — ${editTitle}` : 'Add New CTF Note';
+                el.modalNoteTitle.value = editTitle || '';
+                el.modalNoteContent.value = editTitle ? (notes[editTitle] || '') : '';
+                el.modalBackdrop.classList.add('open');
+                (editTitle ? el.modalNoteContent : el.modalNoteTitle).focus();
+            }
+
+            function closeModal() {
+                el.modalBackdrop.classList.remove('open');
+                editingOriginalTitle = null;
+            }
+
+            async function saveModalNote() {
+                const title = el.modalNoteTitle.value.trim();
+                const content = el.modalNoteContent.value;
+                if (!title) {
+                    showToast('Please enter a note title.');
+                    el.modalNoteTitle.focus();
+                    return;
+                }
+
+                if (apiMode) {
+                    const isEdit = editingOriginalTitle !== null;
+                    const url = isEdit ? `/api/notes/${encodeURIComponent(editingOriginalTitle)}` : '/api/notes';
+                    const method = isEdit ? 'PUT' : 'POST';
+                    const res = await fetch(url, {
+                        method,
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ title, content }),
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        showToast(data.error || 'Failed to save note.');
+                        return;
+                    }
+                    await loadNotesFromSource();
+                    closeModal();
+                    selectNote(data.title);
+                    showToast(isEdit ? `Updated "${data.title}"` : `Added "${data.title}"`);
+                    return;
+                }
+
+                if (editingOriginalTitle === null) {
+                    if (Object.prototype.hasOwnProperty.call(notes, title)) {
+                        showToast(`Note "${title}" already exists.`);
+                        return;
+                    }
+                    notes[title] = content;
+                } else {
+                    if (title !== editingOriginalTitle && Object.prototype.hasOwnProperty.call(notes, title)) {
+                        showToast(`Note "${title}" already exists.`);
+                        return;
+                    }
+                    if (title !== editingOriginalTitle) {
+                        delete notes[editingOriginalTitle];
+                        recentNotes = recentNotes.map((t) => (t === editingOriginalTitle ? title : t));
+                    }
+                    notes[title] = content;
+                }
+                saveLocalStorage();
+                closeModal();
+                selectNote(title);
+                showToast(`Saved "${title}"`);
+            }
+
+            async function deleteSelected() {
+                if (!selectedTitle) {
+                    showToast('Select a note to delete first.');
+                    return;
+                }
+                if (!window.confirm(`Delete "${selectedTitle}"? This cannot be undone.`)) return;
+
+                const target = selectedTitle;
+                if (apiMode) {
+                    const res = await fetch(`/api/notes/${encodeURIComponent(target)}`, { method: 'DELETE' });
+                    if (!res.ok) {
+                        const data = await res.json().catch(() => ({}));
+                        showToast(data.error || 'Delete failed.');
+                        return;
+                    }
+                    await loadNotesFromSource();
+                } else {
+                    delete notes[target];
+                    recentNotes = recentNotes.filter((t) => t !== target);
+                    saveLocalStorage();
+                }
+
+                selectedTitle = null;
+                lastPlainText = '';
+                el.viewerTitle.textContent = 'Select a note or start searching';
+                el.viewerMeta.textContent = '';
+                el.viewer.textContent = '';
+                refreshLists();
+                showToast(`Deleted "${target}"`);
+            }
+
+            async function copyCurrent() {
+                if (!lastPlainText.trim()) {
+                    showToast('Nothing displayed to copy.');
+                    return;
+                }
+                try {
+                    await navigator.clipboard.writeText(lastPlainText);
+                    showToast('Copied to clipboard!');
+                } catch (_) {
+                    showToast('Clipboard permission denied.');
+                }
+            }
+
+            function exportJson() {
+                const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'ctf-notes-backup.json';
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('Exported notes backup JSON.');
+            }
+
+            async function importJson(file) {
+                try {
+                    const parsed = JSON.parse(await file.text());
+                    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+                        throw new Error('Expected a JSON object mapping title to content.');
+                    }
+                    let count = 0;
+                    for (const [title, content] of Object.entries(parsed)) {
+                        if (typeof content !== 'string') continue;
+                        if (apiMode) {
+                            const exists = Object.prototype.hasOwnProperty.call(notes, title);
+                            await fetch(exists ? `/api/notes/${encodeURIComponent(title)}` : '/api/notes', {
+                                method: exists ? 'PUT' : 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ title, content }),
+                            });
+                        } else {
+                            notes[title] = content;
+                        }
+                        count += 1;
+                    }
+                    if (apiMode) {
+                        await loadNotesFromSource();
+                    } else {
+                        saveLocalStorage();
+                    }
+                    refreshLists();
+                    showToast(`Imported ${count} note${count === 1 ? '' : 's'}.`);
+                } catch (err) {
+                    showToast(`Import failed: ${err.message}`);
+                }
+            }
+
+            // Events
+            el.themeBtn.addEventListener('click', () => {
+                applyTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light');
+            });
+            el.searchInput.addEventListener('input', performSearch);
+            el.regexToggle.addEventListener('change', performSearch);
+            el.clearSearchBtn.addEventListener('click', () => {
+                el.searchInput.value = '';
+                performSearch();
+            });
+            el.addBtn.addEventListener('click', () => openModal(null));
+            el.editBtn.addEventListener('click', () => {
+                if (!selectedTitle) return showToast('Select a note to edit first.');
+                openModal(selectedTitle);
+            });
+            el.copyBtn.addEventListener('click', copyCurrent);
+            el.deleteBtn.addEventListener('click', deleteSelected);
+            el.refreshBtn.addEventListener('click', async () => {
+                await loadNotesFromSource();
+                el.searchInput.value = '';
+                refreshLists();
+                showToast('Notes refreshed.');
+            });
+            el.exportBtn.addEventListener('click', exportJson);
+            el.importBtn.addEventListener('click', () => el.importFile.click());
+            el.importFile.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) {
+                    importJson(e.target.files[0]);
+                    e.target.value = '';
+                }
+            });
+            el.modalCancelBtn.addEventListener('click', closeModal);
+            el.modalSaveBtn.addEventListener('click', saveModalNote);
+            el.modalBackdrop.addEventListener('click', (e) => {
+                if (e.target === el.modalBackdrop) closeModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && el.modalBackdrop.classList.contains('open')) {
+                    closeModal();
+                } else if (
+                    e.key === '/' &&
+                    document.activeElement !== el.searchInput &&
+                    !el.modalBackdrop.classList.contains('open') &&
+                    !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)
+                ) {
+                    e.preventDefault();
+                    el.searchInput.focus();
+                }
+            });
+
+            // Boot
+            (async () => {
+                const savedTheme = (() => {
+                    try { return localStorage.getItem(STORAGE_THEME_KEY) || 'dark'; } catch (_) { return 'dark'; }
+                })();
+                applyTheme(savedTheme);
+                await loadNotesFromSource();
+                refreshLists();
+                const firstTitle = recentNotes[0] || Object.keys(notes).sort()[0];
+                if (firstTitle) {
+                    selectNote(firstTitle);
+                }
+            })();
+        })();
+    </script>
+</body>
+</html>

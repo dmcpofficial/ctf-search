@@ -1,0 +1,14 @@
+backup.pgp  private.asc
+
+file {filename}
+
+First of All brute force .asc file
+	- gpg2john private.asc > privateHash {get Hash}
+	- john hash --wordlist=/usr/share/wordlists/rockyou.txt
+	- get u'r pswd/txt
+Next import that key for pgp file
+	- gpg --import private.asc backup.pgp {give "pswd/txt"}
+Now Decrypt it
+	- gpg --decrypt backup.pgp {give "pswd/txt"}
+
+

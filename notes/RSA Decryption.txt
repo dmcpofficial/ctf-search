@@ -1,0 +1,11 @@
+chmod 600 rsa.file
+chmod 700 rsa.file
+
+RSA Decryption
+	ssh2john rsa.file > hash.txt
+	john hash.txt --wordlist=/path.txt
+	
+Login Using RSA
+	
+	ssh username@ip_address -i rsa.file
+		after that enter phrase brutforces pwsd

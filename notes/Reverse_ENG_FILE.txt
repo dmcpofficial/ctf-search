@@ -1,0 +1,32 @@
+Tools 
+	file {fileName} -- Get Details of Sturctre
+	strings {fileName} -- Get Strings of File
+	radare2 -d {fileName} / r2 -d {fileName} -- Investigate File Deeply
+		>  aaa -- Deeply Scan Start
+		>  aaaa -- More Deep
+		>  afl -- see all function in programme or file
+		>  pdf @{functionName} -- See inside of function
+		>  s {functionName}
+			>VV -- use this 2 commands when your file had more IF/ELSE or Big Structure
+	ltrace {runFileCommand ex: ./bash 123} -- See what happen when runnig this programme
+	strace {runFileCommand ex: ./bash 123} -- See what happen when runnig this programme
+	
+	if u find UPX file 
+	upx -d filename
+		string filename > file.txt
+		now you can do anything using file.txt speacially searching
+
+
+-----{Some time u have to give permission for thease file with chmod}----------
+-------------------------------------------{Note}-----------------------------------------------
+Not-Stripped Executables:
+	Contain Debugging Information: These executables include symbols and debugging information, which are useful for developers when debugging the program.
+	Larger Size: Because they include additional information, not-stripped executables are typically larger in size.
+	Useful for Development: Developers can use tools like gdb to debug these executables more effectively since they contain the necessary debugging symbols.
+Stripped Executables:
+	No Debugging Information: These executables have had the debugging symbols and other non-essential information removed.
+	Smaller Size: They are smaller in size compared to not-stripped executables because of the removed information.
+	Preferred for Deployment: Stripped executables are often used in production environments where debugging is not required, as they save space and can potentially improve performance
+-------------------------------------------{Note}-----------------------------------------------
+no-stripped to stripped
+	strip executable_name

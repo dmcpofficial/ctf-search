@@ -1,0 +1,6 @@
+Extract Zip
+7z e 8702.zip
+
+Get Hash of ZIP
+zip2john ZipFile.zip > hash.txt
+john hash.hash --wordlist /usr/share/wordlists/rockyou.txt

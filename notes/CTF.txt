@@ -1,0 +1,13 @@
+nmap
+gobuster
+	if linux enum4linux
+
+
+
+when in CTF/Vulnarable machine
+	check running process
+	sudo -l
+	another usrrs
+	suspicious file (look un default dir)
+	check users (/home)
+	

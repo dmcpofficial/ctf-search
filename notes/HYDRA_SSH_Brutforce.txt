@@ -1,0 +1,10 @@
+hydra -l jack -P plist ssh://10.10.66.134:80
+
+if L == give list
+   l == one choice
+if P == give list
+   p == one choice
+
+
+
+
