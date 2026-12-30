@@ -1,0 +1,44 @@
+=== Digital Forensics & PCAP Analysis ===
+
+--- File Type & Magic Bytes ---
+Identify true file type (ignore extension):
+    file suspicious_file
+    xxd suspicious_file | head -n 5
+
+Common File Signatures (Magic Bytes):
+    PNG  : 89 50 4E 47 0D 0A 1A 0A
+    JPEG : FF D8 FF E0 (or E1)
+    GIF  : 47 49 46 38 39 61
+    PDF  : 25 50 44 46 (%PDF)
+    ZIP  : 50 4B 03 04 (PK..)
+    GZIP : 1F 8B 08
+    ELF  : 7F 45 4C 46 (.ELF)
+    PCAP : D4 C3 B2 A1 (or 0A 0D 0D 0A for PCAPNG)
+
+--- Metadata & Embedded Files ---
+Inspect metadata:
+    exiftool image.jpg
+    pngcheck -v image.png
+
+Search printable strings:
+    strings -n 6 file.bin | grep -i "flag{"
+    strings -el file.bin   # UTF-16LE strings
+
+Inspect / extract embedded archives:
+    binwalk file.bin
+    binwalk -e file.bin
+
+--- Wireshark / tshark PCAP Filters ---
+Common Wireshark display filters:
+    http
+    http.request.method == "POST"
+    dns
+    ftp || ftp-data
+    tcp.stream eq 0
+    frame contains "flag"
+
+tshark CLI inspection:
+    tshark -r capture.pcap -q -z io,phs
+    tshark -r capture.pcap -Y "http.request" -T fields -e http.host -e http.request.uri
+    tshark -r capture.pcap -q -z follow,tcp,ascii,0
+    tshark -r capture.pcap --export-objects http,./exported_http

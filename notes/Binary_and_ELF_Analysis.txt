@@ -1,0 +1,41 @@
+=== Binary & ELF Analysis Reference ===
+
+--- Static Inspection ---
+Basic file & architecture info:
+    file ./binary
+    readelf -h ./binary          # ELF header
+    readelf -S ./binary          # Sections
+    nm -C ./binary               # Symbols (if not stripped)
+
+Extract readable strings:
+    strings -n 5 ./binary | less
+
+Disassemble with objdump:
+    objdump -d -M intel ./binary | less
+    objdump -d -M intel --disassemble=main ./binary
+
+--- Dynamic Analysis (GDB) ---
+Launch GDB:
+    gdb ./binary
+
+Essential GDB commands:
+    info functions               # List functions
+    disassemble main             # Disassemble main
+    break main                   # Set breakpoint at main
+    run arg1 arg2                # Run program with arguments
+    ni / si                      # Next / Step instruction
+    info registers               # View CPU registers
+    x/20s $rsp                   # Examine strings on stack
+    x/16gx $rsp                  # Examine 64-bit hex values on stack
+    continue                     # Resume execution
+
+--- Library & System Call Tracing ---
+Trace library calls (strcmp, printf, fopen):
+    ltrace ./binary
+
+Trace OS syscalls (open, read, write):
+    strace ./binary
+
+--- Decompilers for Deeper Reverse Engineering ---
+- Ghidra (free, open-source decompiler with C pseudocode view)
+- Radare2 / Cutter (CLI + GUI reverse engineering)

@@ -1,0 +1,32 @@
+=== CTF Problem-Solving Workflow Checklist ===
+
+--- Step 1: Triage & Identify Category ---
+1. Read the challenge title, description, and hints carefully (wording often hints at the cipher, format, or tool).
+2. Check the flag format (e.g., CTF{...}, HTB{...}, THM{...}).
+3. Inspect all provided files immediately:
+    ls -la
+    file *
+    sha256sum *
+
+--- Step 2: Category Quick-Checks ---
+[Forensics / Misc]
+- Run: file, strings, exiftool, binwalk
+- Check hidden dotfiles, appended data after EOF, archive comments
+- For PCAPs: inspect protocol hierarchy, HTTP objects, DNS queries, TCP streams
+
+[Crypto]
+- Check encoding layers first (Hex -> Base64 -> ROT -> XOR)
+- Measure ciphertext length / character set to identify hash or cipher family
+- For RSA: check small e, small n, shared primes, or reused modulus
+
+[Web]
+- Inspect HTML source, JS files, CSS comments, robots.txt
+- Check cookies, JWT payloads, response headers, and API JSON responses
+
+[Reverse Engineering]
+- Run: file, strings, nm, objdump, ltrace, strace
+- Open in Ghidra or GDB to trace comparison / validation logic
+
+--- Step 3: Document Findings ---
+- Save working commands, offsets, and decoded intermediate values into a note
+- Verify the final flag format before submitting

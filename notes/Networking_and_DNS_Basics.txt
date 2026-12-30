@@ -1,0 +1,40 @@
+=== Networking, DNS & Common Ports Reference ===
+
+--- DNS Lookup Tools ---
+Query A, AAAA, TXT, MX, NS records:
+    dig example.com ANY
+    dig example.com TXT +short
+    nslookup -type=TXT example.com
+
+Reverse DNS lookup:
+    dig -x 8.8.8.8 +short
+
+--- Local Network & Socket Inspection ---
+List listening TCP/UDP ports:
+    ss -tulnp
+    netstat -tulnp
+
+Inspect interfaces and routes:
+    ip addr show
+    ip route show
+
+--- Quick Connectivity Checks ---
+    ping -c 4 <host>
+    traceroute <host>
+    nc -zv <host> 80 443
+
+--- Common Service Ports ---
+21    FTP          (File Transfer Protocol)
+22    SSH          (Secure Shell)
+25    SMTP         (Mail Transfer)
+53    DNS          (Domain Name System)
+80    HTTP         (Web)
+110   POP3         (Mail)
+139   NetBIOS      (SMB)
+143   IMAP         (Mail)
+443   HTTPS        (TLS Web)
+445   SMB          (Windows/Samba File Share)
+3306  MySQL        (Database)
+5432  PostgreSQL   (Database)
+6379  Redis        (In-Memory Store)
+8080  HTTP-Alt     (Web App / Proxy)

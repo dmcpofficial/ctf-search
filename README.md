@@ -147,13 +147,14 @@ When running `python main.py --web`, the local server exposes a clean JSON API b
 ## 📚 Included CTF Cheat Sheets
 
 <details>
-<summary><strong>View all 18 bundled cheat sheets in <code>notes/</code></strong></summary>
+<summary><strong>View all 25 bundled cheat sheets in <code>notes/</code></strong></summary>
 
-- **Recon & Enumeration:** `nmap`, `CTF`, `path to hack`, `wordpress_scan`, `Running Process cat etc`
-- **Credentials & Brute Force:** `Hydra_Brutforce`, `HYDRA_LOGIN_BRUTEFORCE`, `HYDRA_SSH_Brutforce`, `John`, `SSH`, `ZipCrack`
-- **Privilege Escalation:** `Linux_Previleage_Escalation`, `escalation`
-- **Crypto & Forensics / Stego:** `PGP_ASC_Details`, `RSA Decryption`, `ImageMeta`, `image_steghide_extract`
-- **Reverse Engineering:** `Reverse_ENG_FILE`
+- **Methodology & Recon:** `CTF_Workflow_Checklist`, `CTF`, `Networking_and_DNS_Basics`, `nmap`, `path to hack`, `wordpress_scan`, `Running Process cat etc`
+- **Web Inspection:** `Web_Inspection_Checklist`
+- **Crypto & Encoding:** `Encoding_and_Crypto_Basics`, `PGP_ASC_Details`, `RSA Decryption`
+- **Forensics, PCAP & Archives:** `Forensics_and_PCAP`, `Archive_and_File_Recovery`, `ImageMeta`, `image_steghide_extract`, `ZipCrack`
+- **Reverse Engineering & Binary Analysis:** `Binary_and_ELF_Analysis`, `Reverse_ENG_FILE`
+- **System & Credentials Reference:** `Linux_Previleage_Escalation`, `escalation`, `Hydra_Brutforce`, `HYDRA_LOGIN_BRUTEFORCE`, `HYDRA_SSH_Brutforce`, `John`, `SSH`
 
 </details>
 

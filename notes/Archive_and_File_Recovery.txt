@@ -1,0 +1,34 @@
+=== Archive Inspection & File Recovery ===
+
+--- Listing Archive Contents Before Extracting ---
+ZIP:
+    unzip -l archive.zip
+    7z l archive.zip
+
+TAR / GZIP / BZIP2 / XZ:
+    tar -tvf archive.tar
+    tar -tzvf archive.tar.gz
+    tar -tjvf archive.tar.bz2
+    tar -tJvf archive.tar.xz
+
+--- Extracting Archives ---
+    unzip archive.zip -d extracted/
+    7z x archive.7z -oextracted/
+    tar -xvf archive.tar -C extracted/
+    tar -xzvf archive.tar.gz -C extracted/
+    gunzip -k file.gz
+
+--- Inspecting Corrupted Headers ---
+Compare first 16 bytes with expected magic bytes:
+    xxd -l 16 broken_file
+
+Inspect PNG chunks (IHDR, IDAT, IEND) and dimensions:
+    pngcheck -v image.png
+
+Repair / inspect ZIP structure:
+    zipinfo archive.zip
+    unzip -t archive.zip
+
+--- Nested / Multi-Layer Archives ---
+Check file type after every extraction step:
+    file *

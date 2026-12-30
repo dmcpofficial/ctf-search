@@ -1,0 +1,43 @@
+=== Encoding, Decoding & Crypto Reference ===
+
+--- Base Encodings ---
+Base64 decode:
+    echo "SGVsbG8=" | base64 -d
+    base64 -d file.b64 > output.bin
+
+Base32 decode:
+    echo "JBSWY3DP" | base32 -d
+
+Hex to ASCII / Binary:
+    echo "48656c6c6f" | xxd -r -p
+    xxd file.bin | head -n 40
+
+--- Classical Ciphers ---
+ROT13:
+    echo "uryyb" | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+
+Python quick helpers:
+    python3 -c "import binascii; print(binascii.unhexlify('48656c6c6f'))"
+    python3 -c "import urllib.parse; print(urllib.parse.unquote('hello%20world'))"
+    python3 -c "data=bytes.fromhex('1c0111'); print(bytes(b ^ 0x42 for b in data))"
+
+--- OpenSSL Key & Certificate Inspection ---
+Inspect PEM certificate:
+    openssl x509 -in cert.pem -text -noout
+
+Inspect RSA public key (modulus n and exponent e):
+    openssl rsa -pubin -in pub.pem -text -noout
+
+Inspect ASN.1 structure:
+    openssl asn1parse -in key.pem
+
+--- Hash Identification (Length Reference) ---
+32 hex chars   -> MD5 (128-bit)
+40 hex chars   -> SHA-1 (160-bit)
+64 hex chars   -> SHA-256 (256-bit)
+128 hex chars  -> SHA-512 (512-bit)
+$2a$/$2b$/$2y$ -> bcrypt
+
+--- Useful Online / Local Tools ---
+- CyberChef (Magic recipe, From Base64/Hex, XOR, Gunzip)
+- Python: hashlib, base64, codecs, sympy (factoring small RSA moduli)

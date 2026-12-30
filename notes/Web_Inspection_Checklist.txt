@@ -1,0 +1,35 @@
+=== Web Challenge Inspection Checklist ===
+
+--- Initial Reconnaissance (Browser & curl) ---
+1. View Page Source (Ctrl+U): check HTML comments, hidden inputs, linked JS/CSS.
+2. Open DevTools -> Network tab: inspect API calls, response headers, redirects.
+3. Open DevTools -> Application / Storage tab: inspect Cookies, LocalStorage, SessionStorage.
+4. Check standard metadata endpoints:
+    curl -i http://<target>/robots.txt
+    curl -i http://<target>/sitemap.xml
+    curl -i http://<target>/.well-known/security.txt
+
+--- curl Inspection Commands ---
+Show response headers and body:
+    curl -i http://<target>/
+
+Follow redirects and show verbose trace:
+    curl -v -L http://<target>/
+
+Send custom header or cookie:
+    curl -i -H "X-Custom-Header: value" -b "session=abc" http://<target>/
+
+Send JSON POST request:
+    curl -i -X POST -H "Content-Type: application/json" -d '{"key":"val"}' http://<target>/api
+
+--- JWT (JSON Web Token) Inspection ---
+Format: <base64url(header)>.<base64url(payload)>.<signature>
+
+Decode header & payload safely in Python:
+    python3 -c "import base64,sys; p=sys.argv[1].split('.')[1]; print(base64.urlsafe_b64decode(p+'==='))" "<jwt>"
+
+--- Common Web CTF Categories to Check ---
+- Client-side JavaScript logic / obfuscated scripts
+- Cookie & JWT claim inspection
+- HTTP method differences (GET / POST / PUT / OPTIONS)
+- Source maps (*.js.map) and API documentation routes
